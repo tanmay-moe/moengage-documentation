@@ -64,22 +64,67 @@ To add feeds to catalogs, follow these steps:
    The Catalogs page appears.
 3. Click the ellipsis icon for the desired catalog and then click **Add feed**.  
     <img alt="Screenshot 2025-06-17 at 12.48.12 PM.png"  src="/images/moengage_512c31.png"  />
-4. Choose one of the following feed upload options:
-   1. **Manual upload:** To manually upload a CSV file, select the **Manual upload** option. Select the CSV file containing your item listings.  
+4. The **Add feed** page appears.
 
-      <img src="/images/moengage_bb4c98.png" />
-   2. **URL upload:** To sync your catalog file, define the file source URL of your catalog. MoEngage supports CSV, TSV, and XML files with any HTTP, HTTPS, FTP, and SFTP connection URL. You can choose from daily, weekly, or hourly sync options to keep your item information up-to-date in MoEngage. <img src="/images/moengage_0f48c1.png" />
+5. In the **Feed name** field, type a name for the feed (maximum 100 characters).
 
-<Info>
-MoEngage expects the following mandatory attributes with every feed:
+6. From the **Currency** dropdown, select the currency for your catalog items.
 
-- id
-- title
-- link
-- image\_link
+7. Under **Select upload type**, choose one of the following options:
 
-Click this [sample CSV](https://cdn.moengage.com/static-files/Sample_Catalog.csv) file for a catalog that supports feeds:
-</Info>
+   1. **Manual upload:** Select **Manual upload** to upload a CSV file from your device. In the **Add file** section, drag and drop your file or click **replace CSV file from computer** to select it from your computer.
+
+      <img alt="Add feed page with Manual upload selected" src="/images/catalog-add-feed-manual.png" />
+
+   2. **URL upload:** Select **URL upload** to import catalog items from an external feed URL. Complete the following fields:
+      - **File type:** Select the format of your feed file — CSV, TSV, or XML.
+      - **Feed URL:** Enter the URL of your catalog feed. MoEngage supports HTTP, HTTPS, FTP, and SFTP URLs.
+      - **Username** and **Password** (optional): Enter your credentials if your feed URL requires authentication.
+      - **Upload time:** Select **Schedule** to sync the feed on a recurring basis (daily, weekly, or hourly), or select **One-time upload** to perform a single import.
+
+      <img alt="Add feed page with URL upload selected" src="/images/catalog-add-feed-url.png" />
+
+   <Info>
+   MoEngage expects the following mandatory attributes with every feed:
+
+   - id
+   - title
+   - link
+   - image\_link
+
+   Click this [sample CSV](https://cdn.moengage.com/static-files/Sample_Catalog.csv) file for a catalog that supports feeds.
+   </Info>
+
+8. Review the **File preview** section, which displays the top 5 rows of your feed for validation. Based on the preview results, do one of the following:
+
+   - **If errors are found:** Resolve the issues in your file and re-upload it. Errors block you from proceeding to the next step.
+
+     <img alt="File preview showing a validation error" src="/images/catalog-feed-preview-error.png" />
+
+   - **If warnings are found:** Review the warnings and proceed to the next step. Warnings do not block the upload. Common warnings include:
+     - The feed has fewer than 5 rows of data.
+     - The current feed contains more columns than the previous feed.
+     - Columns from the previous feed are missing in the current feed.
+
+     <img alt="File preview showing validation warnings" src="/images/catalog-feed-preview-warnings.png" />
+
+9. Click **Next**. The **Mappings** page appears.
+
+10. In the **Map columns** section, set the data type for each column in your feed. You can search for a column by name using the search bar. Available data types are **String**, **Numeric**, **Date Time**, **Boolean**, and **Geopoint**.
+
+    <img alt="Map columns page with data type selection" src="/images/catalog-map-columns.png" />
+
+    <Info>
+    Price and stock/inventory fields must contain numeric values for price drop and back-in-stock alerts to function correctly.
+    </Info>
+
+    <Info>
+    - The data types for the required attributes — **id**, **title**, **link**, and **image\_link** — are fixed and cannot be changed.
+    - If you select a data type that does not match the previously stored type for a column, the system displays a warning. You can still submit, but the mismatch may cause errors during processing.
+    - Once a data type is set and a feed is processed, it is locked for all future feeds in that catalog, even if the original feed is deleted.
+    </Info>
+
+11. Click **Submit**. MoEngage processes your feed.
 
 ### Feed Upload States
 
