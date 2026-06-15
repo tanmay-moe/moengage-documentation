@@ -54,7 +54,7 @@ Feeds provide detailed attributes of the items, such as ID, title, link, and ima
    - DC04: 18.217.73.1
    </Info>
 
-### Adding Feeds to Catalogs
+### Add Feeds to a Catalog
 
 To add feeds to catalogs, follow these steps:
 
@@ -77,7 +77,7 @@ To add feeds to catalogs, follow these steps:
       <img alt="Add feed page with Manual upload selected" src="/images/image copy.png" />
 
    2. **URL upload:** Select **URL upload** to import catalog items from an external feed URL. Complete the following fields:
-      - **File type:** Select the format of your feed file — CSV, TSV, or XML.
+      - **File type:** Select the format of your feed file: CSV, TSV, or XML.
       - **Feed URL:** Enter the URL of your catalog feed. MoEngage supports HTTP, HTTPS, FTP, and SFTP URLs.
       - **Username** and **Password** (optional): Enter your credentials if your feed URL requires authentication.
       - **Upload time:** Select **Schedule** to sync the feed on a recurring basis (daily, weekly, or hourly), or select **One-time upload** to perform a single import.
@@ -119,9 +119,9 @@ To add feeds to catalogs, follow these steps:
     </Info>
 
     <Info>
-    - The data types for the required attributes — **id**, **title**, **link**, and **image\_link** — are fixed and cannot be changed.
+    - The data types for the required attributes (**id**, **title**, **link**, and **image\_link**) are fixed and cannot be changed.
     - If you select a data type that does not match the previously stored type for a column, the system displays a warning. You can still submit, but the mismatch may cause errors during processing.
-    - Once a data type is set and a feed is processed, it is locked for all future feeds in that catalog, even if the original feed is deleted.
+    - After a data type is set and a feed is processed, it is locked for all future feeds in that catalog, even if the original feed is deleted.
     </Info>
 
 11. Click **Submit**. MoEngage processes your feed.
@@ -139,7 +139,7 @@ After you add a feed to a catalog, the feed upload action can have the following
 Here are the most common reasons for errors or failures that you may want to prevent.
 </Warning>
 
-Once the feed has successfully updated, a summary catalog report will be visible at the top of the catalog page. This report includes:
+After the feed has successfully updated, a summary catalog report will be visible at the top of the catalog page. This report includes:
 
 - **Total items:**This displays the current total count of items present in the catalog.
 - **Total items:**The count of data source(s) feeds configured to populate and update the catalog.
