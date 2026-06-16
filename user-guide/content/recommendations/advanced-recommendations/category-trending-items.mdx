@@ -1,0 +1,116 @@
+---
+title: "Category Trending Items"
+description: "Create recommendations that surface trending items within a specific catalog attribute, such as category or location, using aggregated user interaction data."
+---
+
+# Introduction
+
+Category Trending Items is a Merlin AI-powered recommendation model that identifies items gaining traction based on aggregated user interactions. It groups interaction events — such as purchases, views, and wishlists — over a defined time period to surface what is trending within a catalog attribute you choose, such as category, subcategory, or city. You can then link those trending results to individual users based on their recent activity or profile attributes.
+
+<Info>
+**Prerequisites**
+
+Before you create a Category Trending Items recommendation, ensure the following:
+
+- Advanced Recommendations is enabled for your account.
+- User action events are integrated with MoEngage, and each event includes a unique item ID.
+- The relevant user-item interaction events are tracked and mapped to standard MoEngage events.
+- A catalog is available in your account.
+- For Attribute Trend, your catalog includes at least one categorical item attribute, such as `category` or `city`.
+
+For more information, refer to [Map User Actions](/user-guide/content/recommendations/prerequisites/map-user-actions-settings) and [Catalogs](/user-guide/content/recommendations/prerequisites/catalogs).
+</Info>
+
+## Use Cases
+
+- **Category-specific trends**: When a user browses the Electronics section, show items trending in Electronics. When they browse Fashion, show trending items in Fashion.
+- **Regional trends**: Surface items trending in a user's city or region based on a location attribute in your catalog.
+- **Fallback recommendations**: Use Category Trending Items as a fallback when Frequently Viewed Together or Frequently Bought Together recommendations have insufficient interaction data.
+
+# Trend Types
+
+Category Trending Items supports two trend types: Global Trend and Attribute Trend.
+
+## Global Trend
+
+Global Trend aggregates interaction data across all items in your catalog to surface items that are trending at the catalog level, regardless of category or attribute.
+
+Configure the following:
+
+- **Generate trends, ranked by**: The interaction metric used to rank items — Best sellers, Most viewed, Most wish-listed, Most cart additions, or Top revenue generators.
+- **In the last**: The period over which interactions are aggregated — 24 hours, 7 days, 14 days, or 30 days.
+
+## Attribute Trend
+
+Attribute Trend identifies items trending within the value of a specific catalog attribute. Instead of surfacing globally trending items, it shows what is trending within the attribute value relevant to each user — for example, the category they last browsed or the city stored in their profile.
+
+### Trend Configuration
+
+| Field | Description |
+| --- | --- |
+| **Generate [attribute] trends** | The catalog attribute to group trends by, such as `category`, `subcategory`, or `city`. |
+| **Ranked by** | The interaction metric used to rank items: Best sellers, Most viewed, Most wish-listed, Most cart additions, or Top revenue generators. |
+| **In the last** | The period over which interactions are aggregated: 24 hours, 7 days, 14 days, or 30 days. |
+
+### Show Trend Based On
+
+After configuring the trend, you choose how MoEngage determines the relevant attribute value for each user. There are two options:
+
+**User's Action**
+
+MoEngage reads the item from the user's last or most interacted action event, retrieves the configured attribute value for that item from the catalog, and surfaces items trending within that attribute value.
+
+For example, if a user last viewed an item tagged with `category: Electronics`, MoEngage shows items currently trending in Electronics.
+
+Configure:
+- The user action event to reference, such as Product Viewed.
+- Whether to use the user's last action or their most interacted action.
+- The look-back time range for user actions.
+
+**User's Attribute**
+
+MoEngage uses an attribute value from the user's profile to determine the relevant attribute for each user.
+
+Select one of the following to define the attribute value:
+
+- **Custom value**: Enter a fixed attribute value. MoEngage shows items trending in that value for all users matched to this recommendation.
+- **User property**: Map to a user property that stores the relevant attribute value. MoEngage uses each user's property value to personalize the results.
+
+# Create a Category Trending Items Recommendation
+
+<Info>
+Admin, Manager, and Marketer roles can create recommendations.
+</Info>
+
+To create a Category Trending Items recommendation, follow these steps:
+
+1. On the sidebar menu in MoEngage, hover over the **Content** menu item <img alt="Content menu icon" src="/images/moengage_247c78.png" style={{ display: "inline-block" }} />. The **Content** menu appears.
+2. Click **Recommendations**. The Recommendations page appears.
+3. Click **+ Create recommendation**. The Create recommendation page appears.
+4. Under **Predictive**, select **Category trending items** and click **Next**.
+5. In the **Recommendation name** field, enter a name for the recommendation.
+6. In the **Recommendation description** field, optionally enter a description.
+7. The **Catalog** field is pre-populated with the catalog selected for all AI recommendations in your account. To use a different catalog, contact [MoEngage Support](https://support.moengage.com).
+8. Under **Trend configuration**, select a trend type:
+
+   - **Global trend**: Select a **Generate trends, ranked by** value and an **In the last** value.
+
+   - **Attribute trend**:
+     1. In the **Generate trends** attribute field, select the catalog attribute to group trends by, such as `category`.
+     2. In the **Ranked by** field, select the interaction metric.
+     3. In the **In the last** field, select the aggregation period.
+     4. Under **Show trend based on**, select how MoEngage determines the attribute value for each user:
+        - **User's action**: Select the user action event, the interaction type (last action or most interacted), and the look-back time range.
+        - **User's attribute**: Select the catalog attribute, then choose **Custom value** to enter a fixed value, or **User property** to map to a user profile property.
+
+9. Optionally, turn on **Filter items by user actions** to control which items appear in the results:
+   - **Select user action to keep items**: Include only items that appear in both the recommendation results and the specified user action criteria. Click **+ Filter** to add the action, time operator, and value.
+   - **Select user action to remove items**: Exclude items from the recommendation results based on the specified user action criteria. Click **+ Filter** to add the action, time operator, and value.
+
+10. Optionally, turn on **Filter items by item attributes** to filter results based on catalog data. In the **Item where** row, select the product attribute, the operator, and then choose **Custom value** or **User property** to define the filter value.
+
+11. Click **Create**. The recommendation is created and begins processing.
+
+<Info>
+After you create the recommendation, you can test it from the **Test recommendation** section at the bottom of the page. Enter a MoEngage user ID and click **Show results** to preview the output for that user. Processing completes within 2 hours — the **Show results** button is unavailable until then.
+</Info>
